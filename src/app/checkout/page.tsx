@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { clearCart, getCart } from "../../lib/cart";
 import type { CartItem } from "../../lib/cart";
 import { withSession } from "../../lib/session";
+import { useSessionId } from "../../lib/useSessionId";
 
 function formatCurrency(value: number) {
   return new Intl.NumberFormat("de-DE", {
@@ -16,8 +17,7 @@ function formatCurrency(value: number) {
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const sessionId = searchParams.get("session");
+  const sessionId = useSessionId();
   const [items, setItems] = useState<CartItem[]>([]);
 
   useEffect(() => {

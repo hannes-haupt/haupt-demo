@@ -1,7 +1,8 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { withSession } from "../../lib/session";
+import { useSessionId } from "../../lib/useSessionId";
 
 function Wave() {
   return (
@@ -24,8 +25,7 @@ function Wave() {
 
 export default function LoginPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const sessionId = searchParams.get("session");
+  const sessionId = useSessionId();
 
   return (
     <main className="flex h-full flex-col px-6 py-6">

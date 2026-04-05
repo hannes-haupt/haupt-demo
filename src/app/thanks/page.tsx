@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { withSession } from "../../lib/session";
+import { useSessionId } from "../../lib/useSessionId";
 
 export default function ThanksPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const sessionId = searchParams.get("session");
+  const sessionId = useSessionId();
   const orderNumber = useMemo(
     () => Math.floor(1000 + Math.random() * 9000),
     []

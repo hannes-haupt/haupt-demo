@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { withSession } from "../../../lib/session";
+import { useSessionId } from "../../../lib/useSessionId";
 
 const categoryLabels: Record<string, string> = {
   burger: "Burger",
@@ -62,8 +63,7 @@ export default function CategoryPage({
   params?: { id?: string };
 }) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const sessionId = searchParams.get("session");
+  const sessionId = useSessionId();
   const pathId = pathname.split("/").filter(Boolean).slice(-1)[0];
   const id = params?.id ?? pathId;
   const title = id

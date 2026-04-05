@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   normalizeSessionId,
   sessionStorageKey,
   sessionTableLabel,
   withSession,
 } from "../../lib/session";
+import { useSessionId } from "../../lib/useSessionId";
 
 type ServiceRequest = {
   type: string;
@@ -55,8 +56,7 @@ const helpOptions = [
 
 export default function CallPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const sessionId = searchParams.get("session");
+  const sessionId = useSessionId();
   const [selected, setSelected] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [requests, setRequests] = useState<ServiceRequest[]>([]);

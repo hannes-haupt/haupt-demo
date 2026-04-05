@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { withSession } from "../lib/session";
+import { useSessionId } from "../lib/useSessionId";
 
 function MenuIcon() {
   return (
@@ -45,8 +46,7 @@ const tabs = [
 
 export default function BottomNav() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const sessionId = searchParams.get("session");
+  const sessionId = useSessionId();
   const activeGroup = (() => {
     if (
       pathname === "/home" ||

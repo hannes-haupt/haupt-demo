@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { clearCart, getCart, removeItem, updateQty } from "../../lib/cart";
 import type { CartItem } from "../../lib/cart";
 import { withSession } from "../../lib/session";
+import { useSessionId } from "../../lib/useSessionId";
 
 function formatCurrency(value: number) {
   return new Intl.NumberFormat("de-DE", {
@@ -33,8 +33,7 @@ function describeOptions(options?: Record<string, unknown>) {
 }
 
 export default function CartPage() {
-  const searchParams = useSearchParams();
-  const sessionId = searchParams.get("session");
+  const sessionId = useSessionId();
   const [items, setItems] = useState<CartItem[]>([]);
 
   useEffect(() => {

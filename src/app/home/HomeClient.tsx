@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import AddedToast from "../../components/AddedToast";
 import { sessionStorageKey, withSession } from "../../lib/session";
+import { getClientSearchParam, useSessionId } from "../../lib/useSessionId";
 
 const heroImage = "/ai-gericht-photos/special/mittagsmenue.png";
 
@@ -51,13 +52,12 @@ const categories = [
 
 export default function HomeClient() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const sessionId = searchParams.get("session");
+  const sessionId = useSessionId();
   const [showToast, setShowToast] = useState(false);
   const [guestName, setGuestName] = useState<string | null>(null);
 
   useEffect(() => {
-    const toast = searchParams.get("toast");
+    const toast = getClientSearchParam("toast");
     if (toast === "order") {
       setShowToast(true);
       const timer = window.setTimeout(() => {
@@ -67,7 +67,7 @@ export default function HomeClient() {
       return () => window.clearTimeout(timer);
     }
     return undefined;
-  }, [searchParams, router, sessionId]);
+  }, [router, sessionId]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;

@@ -1,9 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { addToCart } from "../../../lib/cart";
 import { withSession } from "../../../lib/session";
+import { useSessionId } from "../../../lib/useSessionId";
 
 const basePrices: Record<string, number> = {
   burger: 8.9,
@@ -155,8 +156,7 @@ function OptionCards({
 export default function ItemPage() {
   const params = useParams();
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const sessionId = searchParams.get("session");
+  const sessionId = useSessionId();
   const slug = typeof params?.id === "string" ? params.id : "";
   const title = slug ? titleFromSlug(slug) : "Item";
 

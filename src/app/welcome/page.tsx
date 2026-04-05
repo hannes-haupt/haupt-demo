@@ -17,12 +17,6 @@ export default function WelcomePage() {
         >
           Willkommen!
         </p>
-
-        <div className="mt-28 text-center">
-          <div className="text-lg font-semibold tracking-[0.28em] text-neutral-900">
-            HAUPT
-          </div>
-        </div>
       </div>
 
       <div className="rounded-[28px] bg-white px-6 py-7 shadow-[0_4px_14px_rgba(0,0,0,0.05),0_-1px_4px_rgba(0,0,0,0.03)]">

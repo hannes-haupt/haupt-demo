@@ -9,7 +9,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname !== "/" &&
     pathname !== "/thanks" &&
     pathname !== "/login" &&
-    pathname !== "/setup";
+    pathname !== "/setup" &&
+    pathname !== "/welcome" &&
+    pathname !== "/reset";
 
   return (
     <>

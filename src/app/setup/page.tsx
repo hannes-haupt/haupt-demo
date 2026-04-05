@@ -19,7 +19,7 @@ export default function SetupPage() {
       sessionStorageKey("guestName", sessionId),
       trimmed
     );
-    router.push(withSession("/home", sessionId));
+    router.push(withSession("/welcome", sessionId));
   }
 
   return (

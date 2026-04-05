@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import AddedToast from "../../components/AddedToast";
+import { sessionStorageKey, withSession } from "../../lib/session";
 
 const heroImage = "/ai-gericht-photos/special/mittagsmenue.png";
 
@@ -51,6 +52,7 @@ const categories = [
 export default function HomeClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const sessionId = searchParams.get("session");
   const [showToast, setShowToast] = useState(false);
   const [guestName, setGuestName] = useState<string | null>(null);
 
@@ -60,18 +62,20 @@ export default function HomeClient() {
       setShowToast(true);
       const timer = window.setTimeout(() => {
         setShowToast(false);
-        router.replace("/home");
+        router.replace(withSession("/home", sessionId));
       }, 2000);
       return () => window.clearTimeout(timer);
     }
     return undefined;
-  }, [searchParams, router]);
+  }, [searchParams, router, sessionId]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const storedName = window.sessionStorage.getItem("guestName");
+    const storedName = window.sessionStorage.getItem(
+      sessionStorageKey("guestName", sessionId)
+    );
     if (storedName) setGuestName(storedName);
-  }, []);
+  }, [sessionId]);
 
   return (
     <main className="min-h-full px-5 pb-[108px] pt-4">
@@ -125,7 +129,7 @@ export default function HomeClient() {
               </p>
             </div>
             <Link
-              href="/item/mittagsmenue"
+              href={withSession("/item/mittagsmenue", sessionId)}
               className="rounded-full bg-[#5B6F45] px-5 py-2 text-xs font-semibold text-white"
             >
               Mehr Infos
@@ -141,7 +145,7 @@ export default function HomeClient() {
             {specials.map((item) => (
               <Link
                 key={item.title}
-                href={item.href}
+                href={withSession(item.href, sessionId)}
                 className="relative min-w-[190px] rounded-2xl bg-white shadow-[0_4px_12px_rgba(0,0,0,0.06),0_-2px_8px_rgba(0,0,0,0.03)]"
               >
                 <div className="flex h-[160px] w-[190px] items-center justify-center rounded-2xl bg-white">
@@ -167,7 +171,7 @@ export default function HomeClient() {
           {categories.map((category) => (
             <Link
               key={category.title}
-              href={category.href}
+              href={withSession(category.href, sessionId)}
               className="group relative flex h-[160px] w-[160px] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)] transition-transform duration-200 hover:-translate-y-0.5"
             >
               <div className="relative z-10 h-10 border-b border-neutral-100 bg-white px-3 py-3 text-center text-sm font-semibold text-neutral-900 shadow-[0_2px_4px_rgba(0,0,0,0.04)]">

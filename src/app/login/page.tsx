@@ -1,6 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { withSession } from "../../lib/session";
 
 function Wave() {
   return (
@@ -23,6 +24,8 @@ function Wave() {
 
 export default function LoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const sessionId = searchParams.get("session");
 
   return (
     <main className="flex h-full flex-col px-6 py-6">
@@ -44,21 +47,21 @@ export default function LoginPage() {
       <div className="mt-5 space-y-3">
         <button
           type="button"
-          onClick={() => router.push("/setup")}
+          onClick={() => router.push(withSession("/setup", sessionId))}
           className="w-full rounded-xl bg-[#5B6F45] px-4 py-3 text-sm font-semibold text-white"
         >
           Mit Google anmelden
         </button>
         <button
           type="button"
-          onClick={() => router.push("/setup")}
+          onClick={() => router.push(withSession("/setup", sessionId))}
           className="w-full rounded-xl bg-[#5B6F45] px-4 py-3 text-sm font-semibold text-white"
         >
           Mit Apple anmelden
         </button>
         <button
           type="button"
-          onClick={() => router.push("/setup")}
+          onClick={() => router.push(withSession("/setup", sessionId))}
           className="w-full rounded-xl bg-[#5B6F45] px-4 py-3 text-sm font-semibold text-white"
         >
           Mit E-Mail-Adresse anmelden
@@ -73,7 +76,7 @@ export default function LoginPage() {
 
       <button
         type="button"
-        onClick={() => router.push("/setup")}
+        onClick={() => router.push(withSession("/setup", sessionId))}
         className="mt-4 w-full rounded-xl border border-[#5B6F45] px-4 py-3 text-sm font-semibold text-[#5B6F45]"
       >
         Ohne Account fortfahren

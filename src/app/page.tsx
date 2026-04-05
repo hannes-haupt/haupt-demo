@@ -1,6 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { withSession } from "../lib/session";
 
 function Wave() {
   return (
@@ -23,6 +24,8 @@ function Wave() {
 
 export default function Page() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const sessionId = searchParams.get("session");
 
   return (
     <main className="flex h-full flex-col px-6 py-6">
@@ -42,14 +45,14 @@ export default function Page() {
         <div className="mt-6 space-y-3">
           <button
             type="button"
-            onClick={() => router.push("/setup")}
+            onClick={() => router.push(withSession("/setup", sessionId))}
             className="w-full rounded-xl bg-[#5B6F45] px-4 py-3 text-sm font-semibold text-white"
           >
             Mit Account fortfahren
           </button>
           <button
             type="button"
-            onClick={() => router.push("/setup")}
+            onClick={() => router.push(withSession("/setup", sessionId))}
             className="w-full rounded-xl border border-[#5B6F45] px-4 py-3 text-sm font-semibold text-[#5B6F45]"
           >
             Ohne Account fortfahren

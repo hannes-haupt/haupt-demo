@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { withSession } from "../lib/session";
 
 function MenuIcon() {
   return (
@@ -44,6 +45,8 @@ const tabs = [
 
 export default function BottomNav() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const sessionId = searchParams.get("session");
   const activeGroup = (() => {
     if (
       pathname === "/home" ||
@@ -79,7 +82,7 @@ export default function BottomNav() {
           return (
             <Link
               key={tab.href}
-              href={tab.href}
+              href={withSession(tab.href, sessionId)}
               className={`flex h-full flex-1 flex-col items-center justify-center text-sm font-medium transition-colors ${
                 isActive ? "text-[#516746]" : "text-[#6E8C5D]"
               }`}

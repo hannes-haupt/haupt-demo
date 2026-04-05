@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { withSession } from "../../../lib/session";
 
 const categoryLabels: Record<string, string> = {
   burger: "Burger",
@@ -61,6 +62,8 @@ export default function CategoryPage({
   params?: { id?: string };
 }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const sessionId = searchParams.get("session");
   const pathId = pathname.split("/").filter(Boolean).slice(-1)[0];
   const id = params?.id ?? pathId;
   const title = id
@@ -72,7 +75,7 @@ export default function CategoryPage({
     <main className="min-h-screen px-6 py-6 pb-24">
       <header className="flex items-center gap-3">
         <Link
-          href="/home"
+          href={withSession("/home", sessionId)}
           className="text-lg font-semibold text-[#5B6F45]"
           aria-label="Zurück"
         >
@@ -85,7 +88,7 @@ export default function CategoryPage({
         {items.map((item) => (
           <Link
             key={item.slug}
-            href={`/item/${item.slug}`}
+            href={withSession(`/item/${item.slug}`, sessionId)}
             className="relative flex h-[160px] w-[160px] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)]"
           >
             <div className="relative z-10 h-10 border-b border-neutral-100 bg-white px-3 py-3 text-center text-sm font-semibold text-neutral-900 shadow-[0_2px_4px_rgba(0,0,0,0.04)]">

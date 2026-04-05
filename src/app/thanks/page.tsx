@@ -1,10 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { withSession } from "../../lib/session";
 
 export default function ThanksPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const sessionId = searchParams.get("session");
   const orderNumber = useMemo(
     () => Math.floor(1000 + Math.random() * 9000),
     []
@@ -26,14 +29,14 @@ export default function ThanksPage() {
         <div className="mt-6 flex flex-col gap-3">
           <button
             type="button"
-            onClick={() => router.push("/home")}
+            onClick={() => router.push(withSession("/home", sessionId))}
             className="w-full rounded-xl bg-[#5B6F45] px-4 py-3 text-sm font-semibold text-white"
           >
             Nochmal bestellen
           </button>
           <button
             type="button"
-            onClick={() => router.push("/")}
+            onClick={() => router.push(withSession("/", sessionId))}
             className="w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm font-semibold text-neutral-700"
           >
             Abbrechen

@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { addToCart } from "../../../lib/cart";
+import { withSession } from "../../../lib/session";
 
 const basePrices: Record<string, number> = {
   burger: 8.9,
@@ -37,21 +38,21 @@ const nameOverrides: Record<string, string> = {
 };
 
 const burgerSizes = [
-  { label: "Large", delta: 2.0 },
-  { label: "Medium", delta: 1.0 },
   { label: "Small", delta: 0.0 },
+  { label: "Medium", delta: 1.0 },
+  { label: "Large", delta: 2.0 },
 ];
 
 const drinkSizes = [
-  { label: "1L", price: 3.6 },
-  { label: "500ml", price: 2.8 },
   { label: "250ml", price: 2.2 },
+  { label: "500ml", price: 2.8 },
+  { label: "1L", price: 3.6 },
 ];
 
 const treatPieces = [
-  { label: "3", multiplier: 2.6 },
-  { label: "2", multiplier: 1.8 },
   { label: "1", multiplier: 1.0 },
+  { label: "2", multiplier: 1.8 },
+  { label: "3", multiplier: 2.6 },
 ];
 
 const itemImages: Record<string, string> = {
@@ -112,7 +113,7 @@ function OptionCards({
 }) {
   return (
     <section className="mt-6">
-      <h2 className="text-2xl font-semibold text-neutral-900">
+      <h2 className="text-base font-semibold text-neutral-900">
         {title}{" "}
         <span className="font-normal text-neutral-700">{requiredLabel}</span>
       </h2>
@@ -154,6 +155,8 @@ function OptionCards({
 export default function ItemPage() {
   const params = useParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const sessionId = searchParams.get("session");
   const slug = typeof params?.id === "string" ? params.id : "";
   const title = slug ? titleFromSlug(slug) : "Item";
 
@@ -219,18 +222,21 @@ export default function ItemPage() {
   function handleAdd() {
     const optionsKey = JSON.stringify(options);
     const lineId = `${slug || "item"}::${optionsKey}`;
-    addToCart({
+    addToCart(
+      {
       id: lineId,
       name: title,
       price,
       quantity,
       options,
-    });
+      },
+      sessionId
+    );
     window.sessionStorage.setItem(
       "addedToast",
       JSON.stringify({ name: title })
     );
-    router.push("/home");
+    router.push(withSession("/home", sessionId));
   }
 
   return (
@@ -248,7 +254,7 @@ export default function ItemPage() {
           <img
             src={itemImages[slug] ?? itemImages.burger}
             alt={title}
-            className="h-full w-full object-contain p-3"
+            className="h-full w-full scale-[1.08] object-contain px-2 py-1"
           />
         </div>
 
@@ -257,7 +263,7 @@ export default function ItemPage() {
             {!isMenu && !isSpecial ? (
               <header className="flex items-start justify-between gap-4">
                 <div>
-                  <h1 className="text-xl font-semibold text-neutral-900">
+                  <h1 className="text-[2rem] font-semibold leading-none text-neutral-900">
                     {title}
                   </h1>
                   <p className="mt-1 text-sm text-neutral-700">

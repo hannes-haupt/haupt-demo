@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  normalizeSessionId,
+  sessionStorageKey,
+  sessionTableLabel,
+  withSession,
+} from "../../lib/session";
 
 type ServiceRequest = {
   type: string;
@@ -11,10 +17,12 @@ type ServiceRequest = {
 
 const STORAGE_KEY = "haupt-service-requests";
 
-function readRequests(): ServiceRequest[] {
+function readRequests(sessionId?: string | null): ServiceRequest[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(
+      sessionStorageKey(STORAGE_KEY, sessionId)
+    );
     if (!raw) return [];
     const parsed = JSON.parse(raw) as ServiceRequest[];
     return Array.isArray(parsed) ? parsed : [];
@@ -23,9 +31,12 @@ function readRequests(): ServiceRequest[] {
   }
 }
 
-function writeRequests(items: ServiceRequest[]) {
+function writeRequests(items: ServiceRequest[], sessionId?: string | null) {
   if (typeof window === "undefined") return;
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  window.localStorage.setItem(
+    sessionStorageKey(STORAGE_KEY, sessionId),
+    JSON.stringify(items)
+  );
 }
 
 function formatTime(ts: number) {
@@ -44,14 +55,16 @@ const helpOptions = [
 
 export default function CallPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const sessionId = searchParams.get("session");
   const [selected, setSelected] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [requests, setRequests] = useState<ServiceRequest[]>([]);
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
-    setRequests(readRequests());
-  }, []);
+    setRequests(readRequests(sessionId));
+  }, [sessionId]);
 
   const recent = useMemo(
     () => requests.slice(-3).reverse(),
@@ -72,7 +85,7 @@ export default function CallPage() {
     };
     const next = [...requests, entry];
     setRequests(next);
-    writeRequests(next);
+    writeRequests(next, sessionId);
     setSelected(null);
     setMessage("");
     showToast("Gesendet ✓");
@@ -81,7 +94,7 @@ export default function CallPage() {
   function handleCancel() {
     setSelected(null);
     setMessage("");
-    router.push("/home");
+    router.push(withSession("/home", sessionId));
   }
 
   return (
@@ -90,7 +103,9 @@ export default function CallPage() {
         <h1 className="text-xl font-semibold text-neutral-900">
           Kellner rufen
         </h1>
-        <p className="mt-0.5 text-xs text-neutral-700">Tisch 12 · 12:54</p>
+        <p className="mt-0.5 text-xs text-neutral-700">
+          {sessionTableLabel(normalizeSessionId(sessionId))} · 12:54
+        </p>
       </header>
 
       <section className="mt-4">

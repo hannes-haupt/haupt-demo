@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { sessionStorageKey, withSession } from "../../lib/session";
 
 export default function SetupPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const sessionId = searchParams.get("session");
   const [name, setName] = useState("");
 
   const trimmed = name.trim();
@@ -12,8 +15,11 @@ export default function SetupPage() {
 
   function handleContinue() {
     if (!canContinue) return;
-    window.sessionStorage.setItem("guestName", trimmed);
-    router.push("/home");
+    window.sessionStorage.setItem(
+      sessionStorageKey("guestName", sessionId),
+      trimmed
+    );
+    router.push(withSession("/home", sessionId));
   }
 
   return (

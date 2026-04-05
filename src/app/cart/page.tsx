@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { clearCart, getCart, removeItem, updateQty } from "../../lib/cart";
 import type { CartItem } from "../../lib/cart";
+import { withSession } from "../../lib/session";
 
 function formatCurrency(value: number) {
   return new Intl.NumberFormat("de-DE", {
@@ -31,11 +33,13 @@ function describeOptions(options?: Record<string, unknown>) {
 }
 
 export default function CartPage() {
+  const searchParams = useSearchParams();
+  const sessionId = searchParams.get("session");
   const [items, setItems] = useState<CartItem[]>([]);
 
   useEffect(() => {
-    setItems(getCart());
-  }, []);
+    setItems(getCart(sessionId));
+  }, [sessionId]);
 
   const total = useMemo(
     () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
@@ -43,7 +47,7 @@ export default function CartPage() {
   );
 
   function refresh() {
-    setItems(getCart());
+    setItems(getCart(sessionId));
   }
 
   return (
@@ -54,7 +58,7 @@ export default function CartPage() {
           <button
             type="button"
             onClick={() => {
-              clearCart();
+              clearCart(sessionId);
               refresh();
             }}
             className="text-xs font-semibold text-neutral-700"
@@ -98,7 +102,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() => {
-                        updateQty(item.id, item.quantity - 1);
+                        updateQty(item.id, item.quantity - 1, sessionId);
                         refresh();
                       }}
                       className="h-8 w-8 rounded-full bg-neutral-100 text-base font-semibold"
@@ -111,7 +115,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() => {
-                        updateQty(item.id, item.quantity + 1);
+                        updateQty(item.id, item.quantity + 1, sessionId);
                         refresh();
                       }}
                       className="h-8 w-8 rounded-full bg-neutral-100 text-base font-semibold"
@@ -122,7 +126,7 @@ export default function CartPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      removeItem(item.id);
+                      removeItem(item.id, sessionId);
                       refresh();
                     }}
                     className="text-xs font-semibold text-neutral-700"
@@ -146,7 +150,7 @@ export default function CartPage() {
         <p className="mt-1 text-xs text-neutral-600">Inkl. MwSt.</p>
         {items.length > 0 ? (
           <Link
-            href="/checkout"
+            href={withSession("/checkout", sessionId)}
             className="mt-4 block w-full rounded-xl bg-[#5B6F45] px-4 py-3 text-center text-sm font-semibold text-white"
           >
             Zur Kasse

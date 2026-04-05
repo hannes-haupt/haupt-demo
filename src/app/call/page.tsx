@@ -87,8 +87,7 @@ export default function CallPage() {
   return (
     <main className="h-full px-5 pb-24 pt-4">
       <header>
-        <p className="text-xs font-semibold text-neutral-700">Rufen</p>
-        <h1 className="mt-1 text-xl font-semibold text-neutral-900">
+        <h1 className="text-xl font-semibold text-neutral-900">
           Kellner rufen
         </h1>
         <p className="mt-0.5 text-xs text-neutral-700">Tisch 12 · 12:54</p>

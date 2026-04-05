@@ -39,7 +39,7 @@ function CallIcon() {
 const tabs = [
   { label: "Menu", href: "/home", icon: MenuIcon },
   { label: "Warenkorb", href: "/cart", icon: CartIcon },
-  { label: "Rufen", href: "/call", icon: CallIcon },
+  { label: "Hilfe", href: "/call", icon: CallIcon },
 ];
 
 export default function BottomNav() {

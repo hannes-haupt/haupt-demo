@@ -74,7 +74,7 @@ export default function HomeClient() {
   }, []);
 
   return (
-    <main className="h-full px-5 pb-20 pt-4">
+    <main className="min-h-full px-5 pb-[108px] pt-4">
       <AddedToast />
       <header>
         <p className="text-lg font-semibold text-neutral-900">

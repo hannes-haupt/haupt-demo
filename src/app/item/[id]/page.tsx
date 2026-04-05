@@ -236,20 +236,20 @@ export default function ItemPage() {
   return (
     <main className="fixed inset-x-0 top-0 bottom-[72px] z-50 flex justify-center bg-[#f8f8f8]">
       <div className="relative h-full w-full max-w-[430px] overflow-y-auto bg-[#f8f8f8]">
+        <button
+          type="button"
+          onClick={() => router.back()}
+          aria-label="Schließen"
+          className="absolute right-6 top-6 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#5B6F45] text-xl font-semibold text-white shadow-sm"
+        >
+          ×
+        </button>
         <div className="relative z-10 flex h-[180px] items-center justify-center bg-[#f8f8f8]">
           <img
             src={itemImages[slug] ?? itemImages.burger}
             alt={title}
             className="h-full w-full object-contain p-3"
           />
-          <button
-            type="button"
-            onClick={() => router.back()}
-            aria-label="Schließen"
-            className="absolute right-6 top-6 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#5B6F45] text-xl font-semibold text-white shadow-sm"
-          >
-            ×
-          </button>
         </div>
 
         <div className="-mt-3 flex min-h-[calc(100%-168px)] flex-col rounded-t-3xl bg-white shadow-[0_-8px_20px_rgba(0,0,0,0.08)]">

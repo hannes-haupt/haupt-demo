@@ -85,20 +85,20 @@ export default function CallPage() {
   }
 
   return (
-    <main className="min-h-screen px-6 py-6 pb-28">
+    <main className="h-full px-5 pb-24 pt-4">
       <header>
-        <p className="text-xs font-semibold text-neutral-500">Rufen</p>
-        <h1 className="mt-2 text-2xl font-semibold text-neutral-900">
+        <p className="text-xs font-semibold text-neutral-700">Rufen</p>
+        <h1 className="mt-1 text-xl font-semibold text-neutral-900">
           Kellner rufen
         </h1>
-        <p className="mt-1 text-sm text-neutral-500">Tisch 12 · 12:54</p>
+        <p className="mt-0.5 text-xs text-neutral-700">Tisch 12 · 12:54</p>
       </header>
 
-      <section className="mt-6">
-        <h2 className="text-sm font-semibold text-neutral-900">
+      <section className="mt-4">
+        <h2 className="text-xs font-semibold text-neutral-900">
           Wobei brauchst du Hilfe?
         </h2>
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-2 grid grid-cols-2 gap-3">
           {helpOptions.map((option) => {
             const active = selected === option.label;
             return (
@@ -106,7 +106,7 @@ export default function CallPage() {
                 key={option.label}
                 type="button"
                 onClick={() => setSelected(option.label)}
-            className={`flex items-center gap-3 rounded-xl px-4 py-4 text-left text-sm font-semibold shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)] transition ${
+            className={`flex items-center gap-2 rounded-xl px-3 py-3 text-left text-sm font-semibold shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)] transition ${
               active
                 ? "bg-[#5B6F45] text-white"
                 : "bg-white text-neutral-700"
@@ -122,7 +122,7 @@ export default function CallPage() {
         <button
           type="button"
           onClick={() => setSelected("Sonstiges")}
-          className={`mt-3 w-full rounded-xl px-4 py-4 text-left text-sm font-semibold shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)] transition ${
+          className={`mt-3 w-full rounded-xl px-3 py-3 text-left text-sm font-semibold shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)] transition ${
             selected === "Sonstiges"
               ? "bg-[#5B6F45] text-white"
               : "bg-white text-neutral-700"
@@ -132,40 +132,40 @@ export default function CallPage() {
         </button>
       </section>
 
-      <section className="mt-5">
+      <section className="mt-4">
         <textarea
           value={message}
           onChange={(event) => setMessage(event.target.value)}
-        className="h-24 w-full rounded-xl border border-neutral-200 bg-white p-3 text-sm shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)]"
+          className="h-20 w-full rounded-xl border border-neutral-200 bg-white p-3 text-base text-neutral-900 shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)] placeholder:text-neutral-500"
           placeholder="Kurze Nachricht (optional)"
         />
       </section>
 
-      <section className="mt-6 rounded-xl bg-white p-4 shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)]">
-        <h2 className="text-sm font-semibold text-neutral-900">
+      <section className="mt-4 rounded-xl bg-white p-3 shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)]">
+        <h2 className="text-xs font-semibold text-neutral-900">
           Letzte Anfragen
         </h2>
         {recent.length > 0 ? (
-          <div className="mt-3 space-y-2">
+          <div className="mt-2 space-y-2">
             {recent.map((entry) => (
               <div
                 key={`${entry.type}-${entry.ts}`}
-                className="flex items-center justify-between rounded-lg bg-neutral-50 px-3 py-2 text-sm"
+                className="flex items-center justify-between rounded-lg bg-neutral-50 px-3 py-2 text-xs"
               >
                 <div>
                   <p className="font-medium text-neutral-800">{entry.type}</p>
                   {entry.message ? (
-                    <p className="text-xs text-neutral-500">{entry.message}</p>
+                    <p className="text-xs text-neutral-600">{entry.message}</p>
                   ) : null}
                 </div>
-                <span className="text-xs text-neutral-500">
+                <span className="text-xs text-neutral-600">
                   {formatTime(entry.ts)}
                 </span>
               </div>
             ))}
           </div>
         ) : (
-          <p className="mt-3 text-sm text-neutral-500">
+          <p className="mt-2 text-xs text-neutral-600">
             Noch keine Anfragen gesendet.
           </p>
         )}

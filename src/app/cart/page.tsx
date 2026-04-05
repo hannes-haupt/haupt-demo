@@ -49,7 +49,7 @@ export default function CartPage() {
   return (
     <main className="min-h-screen px-6 py-6 pb-24">
       <header className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Warenkorb</h1>
+        <h1 className="text-2xl font-semibold text-neutral-900">Warenkorb</h1>
         {items.length > 0 ? (
           <button
             type="button"
@@ -57,7 +57,7 @@ export default function CartPage() {
               clearCart();
               refresh();
             }}
-            className="text-xs font-semibold text-neutral-500"
+            className="text-xs font-semibold text-neutral-700"
           >
             Leeren
           </button>
@@ -65,7 +65,7 @@ export default function CartPage() {
       </header>
 
       {items.length === 0 ? (
-        <p className="mt-3 text-sm text-neutral-600">
+        <p className="mt-3 text-sm text-neutral-700">
           Dein Warenkorb ist leer. Füge etwas hinzu.
         </p>
       ) : (
@@ -83,7 +83,7 @@ export default function CartPage() {
                       {item.name}
                     </p>
                     {optionsText ? (
-                      <p className="mt-1 text-xs text-neutral-500">
+                      <p className="mt-1 text-xs text-neutral-600">
                         {optionsText}
                       </p>
                     ) : null}
@@ -125,7 +125,7 @@ export default function CartPage() {
                       removeItem(item.id);
                       refresh();
                     }}
-                    className="text-xs font-semibold text-neutral-500"
+                    className="text-xs font-semibold text-neutral-700"
                   >
                     Entfernen
                   </button>
@@ -143,7 +143,7 @@ export default function CartPage() {
             {formatCurrency(total)}
           </p>
         </div>
-        <p className="mt-1 text-xs text-neutral-500">Inkl. MwSt.</p>
+        <p className="mt-1 text-xs text-neutral-600">Inkl. MwSt.</p>
         {items.length > 0 ? (
           <Link
             href="/checkout"

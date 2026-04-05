@@ -26,7 +26,7 @@ export default function LoginPage() {
 
   return (
     <main className="flex h-full flex-col px-6 py-6">
-      <div className="text-center text-lg font-semibold tracking-[0.3em]">
+      <div className="text-center text-lg font-semibold tracking-[0.3em] text-neutral-900">
         HAUPT
       </div>
 
@@ -36,7 +36,7 @@ export default function LoginPage() {
 
       <div className="mt-2">
         <h1 className="text-2xl font-semibold text-neutral-900">Loslegen</h1>
-        <p className="mt-2 text-sm text-neutral-600">
+        <p className="mt-2 text-sm text-neutral-700">
           Fahre mit deinem Google oder Apple Account fort.
         </p>
       </div>
@@ -65,7 +65,7 @@ export default function LoginPage() {
         </button>
       </div>
 
-      <div className="mt-6 flex items-center gap-3 text-xs text-neutral-400">
+      <div className="mt-6 flex items-center gap-3 text-xs text-neutral-600">
         <div className="h-px flex-1 bg-neutral-200" />
         <span>oder</span>
         <div className="h-px flex-1 bg-neutral-200" />

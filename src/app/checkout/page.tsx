@@ -41,7 +41,7 @@ export default function CheckoutPage() {
 
       <section className="mt-6 rounded-xl bg-white p-4 shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)]">
         <h2 className="text-sm font-semibold text-neutral-900">Hinweise</h2>
-        <p className="mt-2 text-sm text-neutral-600">
+        <p className="mt-2 text-sm text-neutral-700">
           Bezahlung folgt später. Bestellung wird im Demo nur bestätigt.
         </p>
       </section>
@@ -51,7 +51,7 @@ export default function CheckoutPage() {
           Bestellübersicht
         </h2>
         <div className="mt-3 flex items-center justify-between">
-          <p className="text-sm text-neutral-600">Totalpreis</p>
+          <p className="text-sm text-neutral-700">Totalpreis</p>
           <p className="text-lg font-semibold text-[#5B6F45]">
             {formatCurrency(total)}
           </p>

@@ -26,7 +26,7 @@ export default function Page() {
 
   return (
     <main className="flex h-full flex-col px-6 py-6">
-      <div className="text-center text-lg font-semibold tracking-[0.3em]">
+      <div className="text-center text-lg font-semibold tracking-[0.3em] text-neutral-900">
         HAUPT
       </div>
 
@@ -36,7 +36,7 @@ export default function Page() {
 
       <div className="mt-auto rounded-xl bg-white p-5 shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)]">
         <h1 className="text-2xl font-semibold text-neutral-900">Bestellung</h1>
-        <p className="mt-2 text-sm text-neutral-600">
+        <p className="mt-2 text-sm text-neutral-700">
           Durchstöbere unser Angebot und bestelle direkt vom Handy.
         </p>
         <div className="mt-6 space-y-3">

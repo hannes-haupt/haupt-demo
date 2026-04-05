@@ -20,12 +20,12 @@ export default function SetupPage() {
     <main className="flex h-full items-center justify-center px-6 py-6">
       <div className="w-full max-w-[430px] rounded-xl bg-white p-6 shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)]">
         <h1 className="text-2xl font-semibold text-neutral-900">Einrichten.</h1>
-        <p className="mt-2 text-sm text-neutral-600">Wie heißt du?</p>
+        <p className="mt-2 text-sm text-neutral-700">Wie heißt du?</p>
         <input
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder="Dein Name"
-          className="mt-4 w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm"
+          className="mt-4 w-full rounded-xl border border-neutral-200 px-4 py-3 text-base text-neutral-900 placeholder:text-neutral-500"
         />
         <button
           type="button"

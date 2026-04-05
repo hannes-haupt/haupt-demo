@@ -74,20 +74,20 @@ export default function HomeClient() {
   }, []);
 
   return (
-    <main className="min-h-screen px-6 py-6 pb-24">
+    <main className="h-full px-5 pb-20 pt-4">
       <AddedToast />
       <header>
-        <p className="text-xl font-semibold text-neutral-900">
+        <p className="text-lg font-semibold text-neutral-900">
           {guestName ? `Hallo, ${guestName}` : "Hallo"}
         </p>
       </header>
 
-      <section className="mt-5">
-        <div className="relative h-[170px] w-[364px] overflow-hidden rounded-2xl bg-white shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)]">
-          <div className="absolute left-0 top-0 h-[170px] w-[252px]">
+      <section className="mt-4">
+        <div className="relative h-[150px] w-full overflow-hidden rounded-2xl bg-white shadow-[0_4px_10px_rgba(0,0,0,0.06),0_-2px_6px_rgba(0,0,0,0.04)]">
+          <div className="absolute left-0 top-0 h-[150px] w-[252px]">
             <svg
               width="252"
-              height="170"
+              height="150"
               viewBox="0 0 252 170"
               preserveAspectRatio="none"
               aria-hidden
@@ -97,14 +97,14 @@ export default function HomeClient() {
                   id="heroImagePattern"
                   patternUnits="userSpaceOnUse"
                   width="252"
-                  height="170"
+                  height="150"
                 >
                   <image
                     href={heroImage}
                     x="-24"
                     y="0"
                     width="252"
-                    height="170"
+                    height="150"
                     preserveAspectRatio="xMidYMid meet"
                   />
                 </pattern>
@@ -115,18 +115,18 @@ export default function HomeClient() {
               />
             </svg>
           </div>
-          <div className="relative flex h-full flex-col items-end justify-between px-5 py-4 text-right">
+          <div className="relative flex h-full flex-col items-end justify-between px-4 py-3 text-right">
             <div>
-              <p className="text-2xl font-semibold text-neutral-900">
+              <p className="text-xl font-semibold text-neutral-900">
                 Mittags Menü
               </p>
-              <p className="mt-1 text-base font-semibold text-neutral-700">
+              <p className="mt-0.5 text-sm font-semibold text-neutral-700">
                 12€
               </p>
             </div>
             <Link
               href="/item/mittagsmenue"
-              className="rounded-full bg-[#5B6F45] px-6 py-2 text-xs font-semibold text-white"
+              className="rounded-full bg-[#5B6F45] px-5 py-2 text-xs font-semibold text-white"
             >
               Mehr Infos
             </Link>
@@ -134,21 +134,21 @@ export default function HomeClient() {
         </div>
       </section>
 
-      <section className="mt-8">
-        <h2 className="text-lg font-semibold">Specials</h2>
-        <div className="relative mt-3">
-          <div className="flex gap-4 overflow-x-auto pb-8 pr-12 pl-6 pt-4">
+      <section className="mt-6">
+        <h2 className="text-base font-semibold text-neutral-900">Specials</h2>
+        <div className="relative mt-2">
+          <div className="flex gap-4 overflow-x-auto pb-6 pr-10 pl-5 pt-3">
             {specials.map((item) => (
               <Link
                 key={item.title}
                 href={item.href}
-                className="relative min-w-[200px] rounded-2xl bg-white shadow-[0_4px_12px_rgba(0,0,0,0.06),0_-2px_8px_rgba(0,0,0,0.03)]"
+                className="relative min-w-[190px] rounded-2xl bg-white shadow-[0_4px_12px_rgba(0,0,0,0.06),0_-2px_8px_rgba(0,0,0,0.03)]"
               >
-                <div className="flex h-[180px] w-[200px] items-center justify-center rounded-2xl bg-white">
+                <div className="flex h-[160px] w-[190px] items-center justify-center rounded-2xl bg-white">
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="h-full w-full object-contain p-4"
+                    className="h-full w-full object-contain p-3"
                   />
                 </div>
                 <div className="absolute bottom-4 right-4 flex h-[36px] w-[36px] items-center justify-center rounded-full bg-[#5B6F45] text-white shadow-md">
@@ -161,9 +161,9 @@ export default function HomeClient() {
         </div>
       </section>
 
-      <section className="mt-8">
-        <h2 className="text-lg font-semibold">Kategorien</h2>
-        <div className="mt-4 grid grid-cols-2 place-items-center gap-4">
+      <section className="mt-6">
+        <h2 className="text-base font-semibold text-neutral-900">Kategorien</h2>
+        <div className="mt-3 grid grid-cols-2 place-items-center gap-4">
           {categories.map((category) => (
             <Link
               key={category.title}

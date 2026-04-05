@@ -81,7 +81,7 @@ export default function BottomNav() {
               key={tab.href}
               href={tab.href}
               className={`flex h-full flex-1 flex-col items-center justify-center text-sm font-medium transition-colors ${
-                isActive ? "text-[#516746]" : "text-[#81A76D]"
+                isActive ? "text-[#516746]" : "text-[#6E8C5D]"
               }`}
               aria-current={isActive ? "page" : undefined}
             >

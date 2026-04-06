@@ -240,8 +240,8 @@ export default function ItemPage() {
   }
 
   return (
-    <main className="fixed inset-x-0 top-0 bottom-[72px] z-50 flex justify-center bg-[#f8f8f8]">
-      <div className="relative h-full w-full max-w-[430px] overflow-y-auto bg-[#f8f8f8]">
+    <main className="fixed inset-x-0 top-0 bottom-[72px] z-50 flex justify-center overflow-x-hidden bg-[#f8f8f8] touch-pan-y">
+      <div className="relative h-full w-full max-w-[430px] overflow-x-hidden overflow-y-auto bg-[#f8f8f8]">
         <button
           type="button"
           onClick={() => router.back()}

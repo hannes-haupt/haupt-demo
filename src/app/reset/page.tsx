@@ -34,6 +34,14 @@ export default function ResetPage() {
 
   return (
     <main className="flex h-full items-center justify-center px-6 py-6">
+      {isDone ? (
+        <div className="fixed left-1/2 top-6 z-10 w-[calc(100%-48px)] max-w-[382px] -translate-x-1/2 rounded-xl bg-white px-4 py-3 text-center shadow-[0_4px_14px_rgba(0,0,0,0.05),0_-1px_4px_rgba(0,0,0,0.03)]">
+          <p className="text-sm font-semibold text-[#5B6F45]">
+            Session {sessionId} zurückgesetzt ✓
+          </p>
+        </div>
+      ) : null}
+
       <div className="w-full rounded-2xl bg-white p-6 text-center shadow-[0_4px_14px_rgba(0,0,0,0.05),0_-1px_4px_rgba(0,0,0,0.03)]">
         <h1 className="text-xl font-semibold text-neutral-900">
           Session {sessionId} wurde zurückgesetzt
